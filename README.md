@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 # 🌍 GeoLand AI  
@@ -66,69 +65,53 @@ Accuracy Assessment (Confusion Matrix, Kappa)
         │
         ▼
 2021 & 2024 Classification → Change Detection
-```
 
-### Feature Set
-- **Spectral Bands:** B2, B3, B4, B8, B11, B12
-- **Indices:** NDVI, NDWI, NDBI
-- **Reference Labels:** ESA WorldCover v200 (2021), remapped to 4 classes
+Feature Set
+Spectral Bands: B2, B3, B4, B8, B11, B12
 
----
+Indices: NDVI, NDWI, NDBI
 
-## 📊 Results
+Reference Labels: ESA WorldCover v200 (2021), remapped to 4 classes
 
-### 🔬 Model Performance
+📊 Results
+🔬 Model Performance
+Metric	Value
+Training Accuracy	99.52%
+Training Kappa	0.994
+Validation Accuracy	76.63%
+Validation Kappa	0.689
+Validation Confusion Matrix
 
-| Metric | Value |
-|---|---:|
-| Training Accuracy | 99.52% |
-| Training Kappa | 0.994 |
-| **Validation Accuracy** | **76.63%** |
-| **Validation Kappa** | **0.689** |
+Reference ↓ / Predicted →	Water	Tree	Crop	Built-up
+Water	80	0	0	4
+Tree Cover	1	54	23	3
+Cropland	0	25	54	9
+Built-up	2	11	1	71
+🌾 Land Cover Distribution
+Class	2021 Area (km²)	2021 %	2024 Area (km²)	2024 %	Change (km²)	Change (%)
+💧 Water	42.64	0.82%	51.67	0.99%	+9.03	+21.18%
+🌳 Tree Cover	1,422.06	27.28%	2,323.69	44.58%	+901.63	+63.40%
+🌾 Cropland	2,969.64	56.97%	1,846.12	35.42%	−1,123.52	−37.83%
+🏙️ Built-up	778.35	14.93%	991.22	19.02%	+212.87	+27.35%
+Total	5,212.69	100%	5,212.69	100%	—	—
+🔍 Interpretation
+Built-up (+27.35%) and Water (+21.18%) changes are consistent with urban expansion and hydrological variability.
 
-**Validation Confusion Matrix**
+Cropland (−37.83%) and Tree Cover (+63.40%) shifts are strongly influenced by temporal crop-cycle differences (Rabi/Kharif) and classification uncertainty.
 
-| Reference ↓ / Predicted → | Water | Tree | Crop | Built-up |
-|---|---:|---:|---:|---:|
-| **Water** | 80 | 0 | 0 | 4 |
-| **Tree Cover** | 1 | 54 | 23 | 3 |
-| **Cropland** | 0 | 25 | 54 | 9 |
-| **Built-up** | 2 | 11 | 1 | 71 |
+Results represent relative change analysis, not independently validated absolute change.
 
----
+⚠️ Limitations
+Validation used ESA WorldCover 2021 reference labels, not independent field ground truth.
 
-### 🌾 Land Cover Distribution
+Temporal mismatch between 2021 and 2024 crop cycles affects class transitions.
 
-| Class | 2021 Area (km²) | 2021 % | 2024 Area (km²) | 2024 % | Change (km²) | Change (%) |
-|---|---:|---:|---:|---:|---:|---:|
-| 💧 Water | 42.64 | 0.82% | 51.67 | 0.99% | +9.03 | +21.18% |
-| 🌳 Tree Cover | 1,422.06 | 27.28% | 2,323.69 | 44.58% | +901.63 | +63.40% |
-| 🌾 Cropland | 2,969.64 | 56.97% | 1,846.12 | 35.42% | −1,123.52 | −37.83% |
-| 🏙️ Built-up | 778.35 | 14.93% | 991.22 | 19.02% | +212.87 | +27.35% |
-| **Total** | **5,212.69** | **100%** | **5,212.69** | **100%** | — | — |
+Validation accuracy (76.63%) introduces uncertainty in per-pixel change detection.
 
----
+GeoTIFF exports include background/no-data pixels; area statistics are computed within the district boundary in GEE.
 
-### 🔍 Interpretation
-
-- **Built-up (+27.35%)** and **Water (+21.18%)** changes are consistent with urban expansion and hydrological variability.
-- **Cropland (−37.83%)** and **Tree Cover (+63.40%)** shifts are strongly influenced by **temporal crop-cycle differences (Rabi/Kharif)** and **classification uncertainty**.
-- Results represent **relative change analysis**, not independently validated absolute change.
-
----
-
-## ⚠️ Limitations
-
-- Validation used **ESA WorldCover 2021 reference labels**, not independent field ground truth.
-- Temporal mismatch between **2021 and 2024 crop cycles** affects class transitions.
-- **Validation accuracy (76.63%)** introduces uncertainty in per-pixel change detection.
-- GeoTIFF exports include **background/no-data pixels**; area statistics are computed within the district boundary in GEE.
-
----
-
-## 📁 Repository Structure
-
-```
+📁 Repository Structure
+text
 GeoLand-AI-Vehari/
 │
 ├── notebooks/
@@ -145,58 +128,42 @@ GeoLand-AI-Vehari/
 │   └── README.md                     # Google Drive links (GeoTIFFs)
 │
 └── README.md
-```
-
----
-
-## 💻 Tech Stack
-
-| Layer | Tools |
-|---|---|
-| **Cloud Processing** | Google Earth Engine (JavaScript API) |
-| **Satellite Data** | Sentinel-2 SR Harmonized (ESA Copernicus) |
-| **Reference Labels** | ESA WorldCover 2021 |
-| **Machine Learning** | Random Forest (`smileRandomForest`, 150 trees) |
-| **Python Analysis** | `rasterio`, `numpy`, `pandas`, `matplotlib`, `pyproj` |
-| **Environment** | Google Colab |
-| **Version Control** | Git & GitHub |
-
----
-
-## 🚀 Future Work
-
-- [ ] Independent ground-truth validation (field samples / high-res imagery)
-- [ ] Dynamic World integration for temporal consistency
-- [ ] Interactive **Streamlit Dashboard**
-- [ ] Multi-year time series (2019–2024)
-- [ ] Comparison with SVM, XGBoost, and CNN classifiers
-
----
-
-## 👩‍💻 Author
-
-**Abeera Ejaz**  
-Computer Science Background · Aspiring Geospatial AI Researcher  
+💻 Tech Stack
+Layer	Tools
+Cloud Processing	Google Earth Engine (JavaScript API)
+Satellite Data	Sentinel-2 SR Harmonized (ESA Copernicus)
+Reference Labels	ESA WorldCover 2021
+Machine Learning	Random Forest (smileRandomForest, 150 trees)
+Python Analysis	rasterio, numpy, pandas, matplotlib, pyproj
+Environment	Google Colab
+Version Control	Git & GitHub
+🚀 Future Work
+□ Independent ground-truth validation (field samples / high-res imagery)
+□ Dynamic World integration for temporal consistency
+□ Interactive Streamlit Dashboard
+□ Multi-year time series (2019–2024)
+□ Comparison with SVM, XGBoost, and CNN classifiers
+👩‍💻 Author
+Abeera Ejaz
+Computer Science Background · Aspiring Geospatial AI Researcher
 📍 Punjab, Pakistan
 
-- GitHub: [@AbeeraEjaz](https://github.com/AbeeraEjaz)
-- LinkedIn: *[Add your LinkedIn link]*
+GitHub: @AbeeraEjaz
 
----
+LinkedIn: [Add your LinkedIn link]
 
-## 📜 License & Acknowledgements
+📜 License & Acknowledgements
+This project is developed for academic and research purposes (CDE Master's application portfolio).
 
-This project is developed for **academic and research purposes** (CDE Master's application portfolio).
+Data Acknowledgements:
 
-**Data Acknowledgements:**
-- **Sentinel-2** — European Space Agency (ESA) Copernicus Programme
-- **ESA WorldCover** — ESA WorldCover project
-- **Google Earth Engine** — Google Earth Engine platform
+Sentinel-2 — European Space Agency (ESA) Copernicus Programme
 
----
+ESA WorldCover — ESA WorldCover project
+
+Google Earth Engine — Google Earth Engine platform
 
 <div align="center">
+⭐ If you find this project useful, please consider starring the repository!
 
-⭐ *If you find this project useful, please consider starring the repository!*
-
-</div>
+</div> ```
