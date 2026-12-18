@@ -11,4 +11,4 @@ jobs:
     steps:
       - name: Ping Streamlit App
         run: |
-          curl -s -o /dev/null -w "%{http_code}" https://geoland-ai-vehari.streamlit.app
+          curl -s -o /dev/null -w "%{http_code}" https://geoland-ai-vehari-djitdhnjqbtbxjfajazq.streamlit.app
