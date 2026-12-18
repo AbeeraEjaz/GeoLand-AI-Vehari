@@ -162,7 +162,6 @@ Sentinel-2 — European Space Agency (ESA) Copernicus Programme
 ESA WorldCover — ESA WorldCover project
 
 Google Earth Engine — Google Earth Engine platform
-
 <div align="center">
 ⭐ If you find this project useful, please consider starring the repository!
 
