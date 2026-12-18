@@ -10,7 +10,6 @@
 [![Streamlit App](https://img.shields.io/badge/Live%20Dashboard-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://geoland-ai-vehari-djitdhnjqbtbxjfajazq.streamlit.app/)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-🚀 **[Launch Live Interactive Dashboard](https://geoland-ai-vehari-djitdhnjqbtbxjfajazq.streamlit.app/)**  
 📄 **[Read the full 14-page Research Report (PDF)](research/GeoLand_AI_Research_Report.pdf)**
 
 > **Status:** Research prototype. Results represent relative change analysis; independent ground-truth validation is ongoing.
