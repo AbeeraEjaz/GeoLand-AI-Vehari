@@ -7,6 +7,13 @@
 [![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-4285F4?style=flat-square&logo=google&logoColor=white)](https://earthengine.google.com/)
 [![Sentinel-2](https://img.shields.io/badge/Sentinel--2-ESA%20Copernicus-003399?style=flat-square)](https://www.copernicus.eu/)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit App](https://img.shields.io/badge/Live%20Dashboard-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://geoland-ai-vehari-djitdhnjqbtbxjfajazq.streamlit.app/)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)
+
+🚀 **[Launch Live Interactive Dashboard](https://geoland-ai-vehari-djitdhnjqbtbxjfajazq.streamlit.app/)**  
+📄 **[Read the full 14-page Research Report (PDF)](research/GeoLand_AI_Research_Report.pdf)**
+
+> **Status:** Research prototype. Results represent relative change analysis; independent ground-truth validation is ongoing.
 
 ---
 
@@ -16,7 +23,7 @@
 
 Using **Sentinel-2 Surface Reflectance (10m)** imagery and **Google Earth Engine**, a **Random Forest classifier (150 trees)** was trained on **ESA WorldCover 2021** reference labels with spectral features including **NDVI, NDWI, and NDBI**.
 
-The trained model was applied to **2021** and **2024** imagery to quantify class-wise area changes and produce transition statistics.
+The trained model was applied to **2021** and **2024** imagery to quantify class-wise area changes and produce spatial change statistics.
 
 ---
 
@@ -26,8 +33,11 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 |---|---|
 | **District** | Vehari, Punjab, Pakistan |
 | **Coordinates** | ~29.5°N – 30.4°N, 71.6°E – 72.7°E |
-| **Total Classified Area** | 5,212.69 km² |
+| **Analysed Area (GAUL boundary)** | 5,212.69 km² |
+| **Official District Area (PBS 2017)** | 4,364 km² |
 | **Dominant Land Cover** | Cropland (~57% in 2021) |
+
+> ⚠️ **Boundary Note:** The analysed area (5,212.69 km²) is approximately **19.4% larger** than the official district area (4,364 km², PBS Census 2017). This is due to differences between the GAUL level-2 boundary and official administrative boundaries, and resampling to a 30m grid. Percentages within the study area remain internally consistent, but absolute km² values should be re-verified against official boundaries before external use.
 
 ---
 
@@ -42,7 +52,9 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 7. **Train/Test Split:** 80% training / 20% validation
 8. **Classifier:** Random Forest (`smileRandomForest`, 150 trees)
 9. **Validation:** Confusion matrix, Overall Accuracy, Kappa coefficient
-10. **Change Detection:** Transition matrix (2021 → 2024) + area statistics
+10. **Change Detection:** Pixel-level post-classification comparison (2021 → 2024), net class-area statistics, and spatial change map
+
+**Reproducibility:** The full Google Earth Engine JavaScript workflow is available in `notebooks/GeoLand_AI_GEE_Script.js`; the Python analysis is in `notebooks/GeoLand_AI_Analysis.ipynb`.
 
 ---
 
@@ -93,6 +105,7 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 - Validation used **ESA WorldCover 2021 reference labels**, not independent field ground truth.
 - Temporal mismatch between **2021 and 2024 crop cycles** affects class transitions.
 - **Validation accuracy (76.63%)** introduces uncertainty in per-pixel change detection.
+- GeoTIFF exports include background/no-data pixels; area statistics are computed within the district boundary in GEE.
 
 ---
 
@@ -100,13 +113,19 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 
 | Path | Description |
 |---|---|
+| `dashboard/app.py` | Streamlit dashboard source code |
+| `dashboard/requirements.txt` | Streamlit dependencies |
+| `research/GeoLand_AI_Research_Report.pdf` | Full 14-page research report |
 | `notebooks/GeoLand_AI_Analysis.ipynb` | Python analysis: area stats, charts |
+| `notebooks/GeoLand_AI_GEE_Script.js` | Google Earth Engine JavaScript workflow |
 | `outputs/Vehari_2021_map.png` | 2021 LULC map (GEE) |
 | `outputs/Vehari_2024_map.png` | 2024 LULC map (GEE) |
 | `outputs/Vehari_Change_map.png` | Change detection map |
 | `outputs/bar_chart_final.png` | 2021 vs 2024 area comparison |
 | `outputs/pie_charts_final.png` | Class distribution |
 | `data/README.md` | Google Drive links (GeoTIFFs) |
+| `.github/workflows/keep_alive.yml` | Automated 6-hour app keep-alive |
+| `LICENSE` | CC BY-NC 4.0 License |
 
 ---
 
@@ -119,6 +138,7 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 | Reference Labels | ESA WorldCover 2021 |
 | Machine Learning | Random Forest (`smileRandomForest`, 150 trees) |
 | Python Analysis | `rasterio`, `numpy`, `pandas`, `matplotlib`, `pyproj` |
+| Dashboard | Streamlit Community Cloud |
 | Environment | Google Colab |
 | Version Control | Git & GitHub |
 
@@ -128,7 +148,6 @@ The trained model was applied to **2021** and **2024** imagery to quantify class
 
 - [ ] Independent ground-truth validation (field samples / high-res imagery)
 - [ ] Dynamic World integration for temporal consistency
-- [ ] Interactive **Streamlit Dashboard**
 - [ ] Multi-year time series (2019–2024)
 - [ ] Comparison with SVM, XGBoost, and CNN classifiers
 
@@ -146,7 +165,9 @@ Computer Science Background · Aspiring Geospatial AI Researcher
 
 ## 📜 License & Acknowledgements
 
-This project is developed for **academic and research purposes** (CDE Master's application portfolio).
+This project is licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** — see [LICENSE](LICENSE) for details.
+
+Developed for **academic and research purposes** (CDE Master's application portfolio).
 
 **Data Acknowledgements:**
 - **Sentinel-2** — European Space Agency (ESA) Copernicus Programme
